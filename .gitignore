@@ -1,0 +1,9 @@
+node_modules
+dist
+data
+.DS_Store
+.env
+.claude/
+# separate projects that live in this folder
+chatprint/
+medar/

@@ -1,0 +1,23 @@
+# Render Blueprint: one free Node web service that serves the site and runs Elev8 Live.
+services:
+  - type: web
+    name: team-elev8
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      # Admin code for creating host codes. Render generates it; copy it from the service's Environment tab.
+      - key: ADMIN_CODE
+        generateValue: true
+      # Permanent host codes, e.g. "Priya:ABCD-2345, Workshop:WXYZ-6789". Set in the dashboard.
+      - key: HOST_CODES
+        sync: false
+      # Optional Discord or Slack webhook URL that receives contact-form messages.
+      - key: CONTACT_WEBHOOK
+        sync: false

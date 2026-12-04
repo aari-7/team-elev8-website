@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · Team Elev8 FRC 7539</title>
+    <meta name="description" content="Contact Team Elev8 about sponsorship, workshops, starting a team, or press." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Contact · Team Elev8 FRC 7539" />
+    <meta property="og:description" content="Contact Team Elev8 about sponsorship, workshops, starting a team, or press." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/photos/baskent-2026.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-page="contact">
+    <!-- @header -->
+
+    <main id="main">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Contact</p>
+          <h1>Get in touch</h1>
+          <p class="lede">Send us a message and a team member will reply by email.</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="wrap contact-grid">
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cName">Your name</label>
+              <input id="cName" name="name" autocomplete="name" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" name="email" type="email" autocomplete="email" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="cTopic">What is this about?</label>
+              <select id="cTopic" name="topic">
+                <option value="Sponsorship" data-key="sponsorship">Sponsorship or support</option>
+                <option value="Workshop" data-key="workshop">Workshop or Elev8 Live session</option>
+                <option value="Starting a team" data-key="team">Starting a team</option>
+                <option value="Joining Elev8" data-key="join">Joining Elev8 (DAIS students)</option>
+                <option value="Press" data-key="press">Press</option>
+                <option value="Something else" data-key="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" rows="6" required minlength="10" maxlength="3000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="btn" type="submit" id="contactSend">Send message</button>
+            <p class="form-note" id="contactNote" role="status" aria-live="polite">We only use these details to reply to you. See our <a href="/privacy.html">privacy policy</a>.</p>
+          </form>
+
+          <aside class="contact-aside">
+            <div class="aside-block">
+              <h2>Where we are</h2>
+              <p>Team Elev8<br />Dhirubhai Ambani International School<br />Bandra Kurla Complex, Mumbai, India</p>
+              <p class="muted">Please contact us before visiting. The school campus is not open to the public.</p>
+            </div>
+            <div class="aside-block">
+              <h2>Starting a team?</h2>
+              <p>We can help you choose the right <i>FIRST</i> programme for your students' age, find a mentor, and learn the basics of CAD and programming. It is free.</p>
+            </div>
+            <div class="aside-block">
+              <h2>Find us elsewhere</h2>
+              <p><a href="https://frc-events.firstinspires.org/team/7539" rel="noopener">Team 7539 on <i>FIRST</i> Events</a><br /><a href="https://www.thebluealliance.com/team/7539" rel="noopener">Team 7539 on The Blue Alliance</a></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- @footer -->
+  </body>
+</html>

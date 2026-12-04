@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elev8 Live — Team Elev8 7539</title>
+    <meta name="description" content="Join or host a live Team Elev8 webinar in your browser. No download and no account." />
+    <meta name="theme-color" content="#0e2350" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/live.js"></script>
+  </head>
+  <body class="live">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="live-bar">
+      <a class="brand" href="/" aria-label="Team Elev8, FRC 7539, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="12" r="7" /><circle cx="17" cy="27" r="8.5" /><circle class="cog" cx="31" cy="11" r="4" /></svg><span class="brand-name">Elev8</span><span class="brand-num">FRC 7539</span></a>
+      <p class="live-bar-title" id="barTitle">Elev8 Live</p>
+      <a class="live-bar-back" href="/" id="barBack">Back to site</a>
+    </header>
+
+    <main id="main">
+      <!-- ============ lobby ============ -->
+      <section class="lobby" id="lobby">
+        <div class="lobby-intro">
+          <p class="eyebrow">Elev8 Live</p>
+          <h1>Live workshops, in your browser.</h1>
+          <p>Join a session with the room code your host shared. Nothing to install and no account to make.</p>
+          <ul class="lobby-notes">
+            <li>Attendees watch, chat and raise a hand. Your camera and microphone stay off.</li>
+            <li>Sessions are not recorded by this site.</li>
+            <li>By joining you agree to the <a href="/terms.html">code of conduct</a> and <a href="/privacy.html">privacy policy</a>.</li>
+          </ul>
+        </div>
+
+        <div class="lobby-panel">
+          <div class="tabs" role="tablist" aria-label="Join or host">
+            <button role="tab" id="tabJoin" aria-controls="paneJoin" aria-selected="true">Join</button>
+            <button role="tab" id="tabHost" aria-controls="paneHost" aria-selected="false" tabindex="-1">Host</button>
+          </div>
+
+          <form class="pane" id="paneJoin" role="tabpanel" aria-labelledby="tabJoin" novalidate>
+            <div class="field">
+              <label for="jRoom">Room code</label>
+              <input id="jRoom" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC234" required />
+              <p class="hint">Six letters and numbers, from your host.</p>
+            </div>
+            <div class="field">
+              <label for="jName">Your name</label>
+              <input id="jName" autocomplete="nickname" maxlength="32" required />
+              <p class="hint">Shown to the host and other attendees. A first name is enough.</p>
+            </div>
+            <p class="pane-error" id="joinError" role="alert"></p>
+            <button class="btn btn-light" type="submit" id="joinBtn">Join session</button>
+          </form>
+
+          <form class="pane" id="paneHost" role="tabpanel" aria-labelledby="tabHost" hidden novalidate>
+            <div class="field">
+              <label for="hCode">Host code</label>
+              <input id="hCode" type="password" autocomplete="off" spellcheck="false" maxlength="24" required />
+              <p class="hint">Team mentors issue host codes. <button type="button" class="link" id="showCode">Show</button></p>
+            </div>
+            <div class="field">
+              <label for="hName">Your name</label>
+              <input id="hName" autocomplete="name" maxlength="32" required />
+            </div>
+            <div class="field">
+              <label for="hTitle">Session title</label>
+              <input id="hTitle" maxlength="80" placeholder="Intro to swerve drive" />
+            </div>
+            <div class="field">
+              <label for="hRoom">Co-hosting? Room code <span class="optional">optional</span></label>
+              <input id="hRoom" class="code-input code-input-small" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" />
+              <p class="hint">Leave empty to open a new room. Fill in to present alongside an existing host.</p>
+            </div>
+
+            <div class="preview">
+              <video id="previewVideo" autoplay muted playsinline></video>
+              <p id="previewNote">Your camera preview appears here once you allow access.</p>
+              <button type="button" class="btn btn-outline btn-small" id="previewBtn">Check camera and mic</button>
+            </div>
+
+            <p class="pane-error" id="hostError" role="alert"></p>
+            <button class="btn btn-light" type="submit" id="hostBtn">Start webinar</button>
+
+            <details class="admin" id="adminBox">
+              <summary>Manage host codes (team admin)</summary>
+              <p class="hint">Enter the admin code in the host code box above, then create a code for each person you want to let host.</p>
+              <div class="admin-row">
+                <label class="sr" for="mintLabel">Who is this code for?</label>
+                <input id="mintLabel" maxlength="60" placeholder="Who is this code for?" />
+                <button type="button" class="btn btn-outline btn-small" id="mintBtn">Create code</button>
+              </div>
+              <button type="button" class="link" id="listBtn">Show active codes</button>
+              <p class="pane-error" id="adminError" role="alert"></p>
+              <ul class="codes" id="codeList"></ul>
+            </details>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ room ============ -->
+      <section class="room" id="room" hidden>
+        <div class="room-main">
+          <div class="videos" id="videos" data-count="0">
+            <p class="videos-empty" id="videosEmpty">Waiting for the host's video…</p>
+          </div>
+
+          <div class="controls" id="controls">
+            <div class="controls-group" id="presenterControls" hidden>
+              <button class="ctl" id="micBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a7 7 0 0 0 14 0M12 19v3" /></svg><span>Mic on</span></button>
+              <button class="ctl" id="camBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3" /></svg><span>Camera on</span></button>
+              <button class="ctl" id="screenBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4" /></svg><span>Share screen</span></button>
+            </div>
+            <div class="controls-group" id="viewerControls" hidden>
+              <button class="ctl" id="handBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6V4a1.5 1.5 0 0 1 3 0v7V6a1.5 1.5 0 0 1 3 0v9a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14.5a1.6 1.6 0 0 1 2.6-1.8L8 15" /></svg><span>Raise hand</span></button>
+              <button class="ctl" id="soundBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6" /></svg><span>Turn sound on</span></button>
+            </div>
+            <div class="controls-group">
+              <button class="ctl ctl-side" id="sideBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg><span>Chat</span></button>
+              <button class="ctl ctl-danger" id="leaveBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M15 8l4 4-4 4M9 12h10" /></svg><span id="leaveLabel">Leave</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side" id="side" aria-label="Session panel">
+          <div class="side-head">
+            <div>
+              <p class="side-label">Room code</p>
+              <p class="side-code" id="roomCode">------</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="copyBtn">Copy invite link</button>
+          </div>
+          <p class="side-status" id="status" role="status" aria-live="polite"></p>
+
+          <div class="tabs tabs-side" role="tablist" aria-label="Chat or people">
+            <button role="tab" id="tabChat" aria-controls="paneChat" aria-selected="true">Chat</button>
+            <button role="tab" id="tabPeople" aria-controls="panePeople" aria-selected="false" tabindex="-1">People <span id="peopleCount">0</span></button>
+          </div>
+
+          <div class="side-pane" id="paneChat" role="tabpanel" aria-labelledby="tabChat">
+            <ol class="chat" id="chat" aria-live="polite" aria-label="Chat messages"></ol>
+            <form class="chat-form" id="chatForm">
+              <label class="sr" for="chatInput">Message</label>
+              <input id="chatInput" maxlength="500" autocomplete="off" placeholder="Ask a question" />
+              <button class="btn btn-light btn-small" type="submit">Send</button>
+            </form>
+            <label class="chat-mute" id="chatMuteRow" hidden><input type="checkbox" id="chatMute" /> Pause attendee chat</label>
+          </div>
+
+          <div class="side-pane" id="panePeople" role="tabpanel" aria-labelledby="tabPeople" hidden>
+            <ul class="people" id="people"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ ended ============ -->
+      <section class="ended" id="ended" hidden>
+        <p class="eyebrow">Elev8 Live</p>
+        <h1 id="endedTitle">This session has ended.</h1>
+        <p id="endedReason"></p>
+        <div class="actions">
+          <a class="btn btn-light" href="/live.html">Back to the lobby</a>
+          <a class="btn btn-outline" href="/">Team site</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
