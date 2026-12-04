@@ -30,6 +30,12 @@ One Node process serves the built site and the live relay on `PORT` (default 878
 
 Hosts can share camera, mic and screen, pause chat, remove attendees, and end the session. Revoke a host code at any time from the same admin panel.
 
+### Hosting on GitHub Pages (current)
+
+The site is live at https://aari-7.github.io/team-elev8-website/. Every push to `main` rebuilds it through `.github/workflows/pages.yml`. GitHub Pages has no server, so this version shows a "not switched on yet" notice for Elev8 Live and the contact form. To build it locally: `STATIC_SITE=1 npx vite build --outDir dist-pages`.
+
+To switch on Elev8 Live and the contact form, host it on Render instead (below).
+
 ### Hosting on Render
 
 The repo includes `render.yaml`, so Render can set everything up:

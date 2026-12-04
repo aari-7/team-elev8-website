@@ -83,7 +83,15 @@ joinCode?.addEventListener('input', () => {
 
 /* ---------- contact form ---------- */
 const form = document.getElementById('contactForm');
-if (form) {
+if (form && import.meta.env.VITE_STATIC) {
+  // The static host has no server to receive messages.
+  const notice = document.createElement('div');
+  notice.className = 'form';
+  notice.innerHTML = '<h2>Our message form is not available yet</h2><p class="muted">This version of the site cannot receive messages. Until it can, please reach the team through Dhirubhai Ambani International School.</p>';
+  form.replaceWith(notice);
+  const lede = document.querySelector('.page-head .lede');
+  if (lede) lede.textContent = 'Where to find the team, and how we can help your school.';
+} else if (form) {
   const note = document.getElementById('contactNote');
   const sendBtn = document.getElementById('contactSend');
   const noteDefault = note.innerHTML;
